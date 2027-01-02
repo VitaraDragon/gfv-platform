@@ -1,0 +1,1011 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "007530",
+ "nome_prodotto": "BIOLID E",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "007530-00001",
+   "coltura": "Pomacee (melo, pero)",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Psille, Acari, Eriofidi, Cocciniglie",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(15-30 l/ha)",
+     "min": 15,
+     "max": 30,
+     "unita": "l/ha",
+     "condizione": "Prima applicazione"
+    },
+    {
+     "pagina": 1,
+     "citazione": "(25 l/ha)",
+     "min": 25,
+     "max": 25,
+     "unita": "l/ha",
+     "condizione": "Seconda applicazione"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1,5-2,0 l/hl",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": "Prima applicazione"
+    },
+    {
+     "pagina": 1,
+     "citazione": "2,5 l/hl",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/hl",
+     "condizione": "Seconda applicazione"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2 (intervallo 15 gg)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo 15 gg",
+     "min": 15,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "007530-00002",
+   "coltura": "Drupacee (pesco, susino, ciliegio, albicocco)",
+   "colture": [
+    "pesco",
+    "susino",
+    "ciliegio",
+    "albicocco"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Cocciniglie, Acari",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(10-22,5 l/ha)",
+     "min": 10,
+     "max": 22.5,
+     "unita": "l/ha",
+     "condizione": "Prima applicazione"
+    },
+    {
+     "pagina": 1,
+     "citazione": "(10 l/ha)",
+     "min": 10,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": "Seconda applicazione"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1,0-1,5 l/hl",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/hl",
+     "condizione": "Prima applicazione"
+    },
+    {
+     "pagina": 1,
+     "citazione": "1,0 l/hl",
+     "min": 1,
+     "max": 1,
+     "unita": "l/hl",
+     "condizione": "Seconda applicazione"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2 (intervallo 20 gg)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo 20 gg",
+     "min": 20,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "007530-00003",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglie, Acari, Eriofidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(10-15 l/ha)",
+     "min": 10,
+     "max": 15,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1,0-1,5 l/hl",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "007530-00004",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglie",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(12-30 l/ha)",
+     "min": 12,
+     "max": 30,
+     "unita": "l/ha",
+     "condizione": "Prima applicazione"
+    },
+    {
+     "pagina": 1,
+     "citazione": "(6-15 l/ha)",
+     "min": 6,
+     "max": 15,
+     "unita": "l/ha",
+     "condizione": "Seconda applicazione"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1,0-1,5 l/hl",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/hl",
+     "condizione": "Prima applicazione"
+    },
+    {
+     "pagina": 1,
+     "citazione": "0,4-1,0 l/hl",
+     "min": 0.4,
+     "max": 1,
+     "unita": "l/hl",
+     "condizione": "Seconda applicazione"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2 (intervallo 15 gg)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo 15 gg",
+     "min": 15,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "007530-00005",
+   "coltura": "Nocciolo, Noce, Mandorlo",
+   "colture": [
+    "nocciolo",
+    "noce",
+    "mandorlo"
+   ],
+   "gruppo": null,
+   "avversita": "Acari, Eriofidi, Cocciniglie",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(10-22,5 l/ha)",
+     "min": 10,
+     "max": 22.5,
+     "unita": "l/ha",
+     "condizione": "Prima applicazione"
+    },
+    {
+     "pagina": 1,
+     "citazione": "(10 l/ha)",
+     "min": 10,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": "Seconda applicazione"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1,0-1,5 l/hl",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/hl",
+     "condizione": "Prima applicazione"
+    },
+    {
+     "pagina": 1,
+     "citazione": "1,0 l/hl",
+     "min": 1,
+     "max": 1,
+     "unita": "l/hl",
+     "condizione": "Seconda applicazione"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2 (intervallo 20 gg)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo 20 gg",
+     "min": 20,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "007530-00006",
+   "coltura": "Agrumi",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Cocciniglie, Acari",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(10-22,5 l/ha)",
+     "min": 10,
+     "max": 22.5,
+     "unita": "l/ha",
+     "condizione": "Prima applicazione"
+    },
+    {
+     "pagina": 1,
+     "citazione": "(7,4-15 l/ha)",
+     "min": 7.4,
+     "max": 15,
+     "unita": "l/ha",
+     "condizione": "Seconda applicazione"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1,0-1,5 l/hl",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/hl",
+     "condizione": "Prima applicazione"
+    },
+    {
+     "pagina": 1,
+     "citazione": "0,37-0,75 l/hl",
+     "min": 0.37,
+     "max": 0.75,
+     "unita": "l/hl",
+     "condizione": "Seconda applicazione"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2 (intervallo 15 gg)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo 15 gg",
+     "min": 15,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "007530-00007",
+   "coltura": "Kiwi, Fico, Caco",
+   "colture": [
+    "actinidia",
+    "fico",
+    "kaki"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglie",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(10-20 l/ha)",
+     "min": 10,
+     "max": 20,
+     "unita": "l/ha",
+     "condizione": "Prima applicazione"
+    },
+    {
+     "pagina": 1,
+     "citazione": "(10-15 l/ha)",
+     "min": 10,
+     "max": 15,
+     "unita": "l/ha",
+     "condizione": "Seconda applicazione"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1,0-2,0 l/hl",
+     "min": 1,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": "Prima applicazione"
+    },
+    {
+     "pagina": 1,
+     "citazione": "1,0-1,5 l/hl",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/hl",
+     "condizione": "Seconda applicazione"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2 (intervallo 30 gg)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo 30 gg",
+     "min": 30,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "007530-00008",
+   "coltura": "Solanacee (pomodoro, melanzana, peperone)",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "peperone"
+   ],
+   "gruppo": "solanacee",
+   "avversita": "Acari",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(10-15 l/ha)",
+     "min": 10,
+     "max": 15,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1,0-1,5 l/hl",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1-2 (intervallo 20 gg)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo 20 gg",
+     "min": 20,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "007530-00009",
+   "coltura": "Cucurbitacee (melone, anguria, cetriolo, zucca)",
+   "colture": [
+    "melone",
+    "cocomero",
+    "cetriolo",
+    "zucca"
+   ],
+   "gruppo": "cucurbitacee",
+   "avversita": "Acari",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(10-15 l/ha)",
+     "min": 10,
+     "max": 15,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1,0-1,5 l/hl",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1-2 (intervallo 20 gg)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo 20 gg",
+     "min": 20,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "007530-00010",
+   "coltura": "Ornamentali, Floreali",
+   "colture": [
+    "ornamentali",
+    "floreali"
+   ],
+   "gruppo": "ornamentali",
+   "avversita": "Cocciniglie, Acari",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(12-18 l/ha)",
+     "min": 12,
+     "max": 18,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1,2-1,8 l/hl",
+     "min": 1.2,
+     "max": 1.8,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1-2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "007530-00011",
+   "coltura": "Barbabietola da zucchero",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "post-emergenza precoce come coadiuvante degli erbicidi femedifam, etofumesate, triflusulfuron metile e dei graminicidi fop e dim",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,5-2,0 l/ha",
+     "min": 0.5,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Per l’uso come coadiuvante seguire gli intervalli di carenza dell’erbicida utilizzato.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "seguire gli intervalli di carenza dell’erbicida utilizzato",
+     "testo": "seguire gli intervalli di carenza dell’erbicida utilizzato"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "007530-00012",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "post-emergenza precoce come coadiuvante degli erbicidi rimsulfuron, sulcotrione, mesotrione, MCPA",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5-10 l/ha",
+     "min": 5,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Per l’uso come coadiuvante seguire gli intervalli di carenza dell’erbicida utilizzato.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "seguire gli intervalli di carenza dell’erbicida utilizzato",
+     "testo": "seguire gli intervalli di carenza dell’erbicida utilizzato"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "007530-00013",
+   "coltura": "Sorgo",
+   "colture": [
+    "sorgo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "post-emergenza precoce come coadiuvante degli erbicidi prosulfuron e dicamba",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(1,0-4,0 l/ha)",
+     "min": 1,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0,5-1,0 l/hl",
+     "min": 0.5,
+     "max": 1,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Per l’uso come coadiuvante seguire gli intervalli di carenza dell’erbicida utilizzato.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "seguire gli intervalli di carenza dell’erbicida utilizzato",
+     "testo": "seguire gli intervalli di carenza dell’erbicida utilizzato"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "007530-00014",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "coadiuvante dei graminicidi specifici fop e dim e degli erbicidi PPO (es. pyraflufen-etile)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(1,0-4,0 l/ha)",
+     "min": 1,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0,5-1,0 l/hl",
+     "min": 0.5,
+     "max": 1,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Per l’uso come coadiuvante seguire gli intervalli di carenza dell’erbicida utilizzato.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "seguire gli intervalli di carenza dell’erbicida utilizzato",
+     "testo": "seguire gli intervalli di carenza dell’erbicida utilizzato"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "007530-00015",
+   "coltura": "Soia, Cereali autunno-vernini, Patata, Pomodoro, Fagiolo, Pisello, Carciofo, Sedano, Finocchio, Carota, Cipolla, Aglio, Spinaci e simili, Colza, Riso",
+   "colture": [
+    "soia",
+    "cereali autunno",
+    "cereali vernini",
+    "patata",
+    "pomodoro",
+    "fagiolo",
+    "pisello",
+    "carciofo",
+    "sedano",
+    "finocchio",
+    "carota",
+    "cipolla",
+    "aglio",
+    "spinacio",
+    "colza",
+    "riso"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "post-emergenza precoce come coadiuvante degli erbicidi graminicidi fop e dim",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(1,0-4,0 l/ha)",
+     "min": 1,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0,5-1,0 l/hl",
+     "min": 0.5,
+     "max": 1,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Per l’uso come coadiuvante seguire gli intervalli di carenza dell’erbicida utilizzato.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "seguire gli intervalli di carenza dell’erbicida utilizzato",
+     "testo": "seguire gli intervalli di carenza dell’erbicida utilizzato"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "007530-00016",
+   "coltura": "Succhioni-polloni di: Vite, Pomacee, Drupacee, Kiwi, Nocciolo, Olivo",
+   "colture": [
+    "vite",
+    "actinidia",
+    "nocciolo",
+    "olivo",
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo",
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "",
+   "epoca": "coadiuvante dei graminicidi specifici fop e dim e degli erbicidi PPO (es. pyraflufen-etile)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(1,0-4,0 l/ha)",
+     "min": 1,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0,5-1,0 l/hl",
+     "min": 0.5,
+     "max": 1,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Per l’uso come coadiuvante seguire gli intervalli di carenza dell’erbicida utilizzato.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "seguire gli intervalli di carenza dell’erbicida utilizzato",
+     "testo": "seguire gli intervalli di carenza dell’erbicida utilizzato"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  }
+ ],
+ "titolare": "SIPCAM OXON S.P.A.",
+ "data_etichetta": "12/06/2026",
+ "data_estrazione": "2027-01-02",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 7530",
+ "etichetta_id": "46474",
+ "data_download": "2026-12-25"
+}

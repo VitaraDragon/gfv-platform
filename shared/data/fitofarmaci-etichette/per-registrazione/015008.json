@@ -1,0 +1,83 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015008",
+ "nome_prodotto": "LBG-01F34",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015008-00001",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Plasmopora viticola)",
+   "epoca": "dalla ripresa vegetativa alla pre-chiusura grappolo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(max 4 L/ha)",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "dose di 300-400 ml/hl",
+     "min": 300,
+     "max": 400,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 14 GIORNI PRIMA DELLA RACCOLTA.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non effettuare piu di 5 trattamenti all'anno.",
+     "numero": 5,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 10 giorni.",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "intervallo fra le applicazioni di 12-14 giorni",
+     "min": 12,
+     "max": 14,
+     "condizione": "in programma con fungicidi di contatto"
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "LUXEMBOURG PAMOL (CYPRUS) LTD",
+ "data_etichetta": "18/11/2026",
+ "data_estrazione": "2027-01-02",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15008",
+ "etichetta_id": "47459",
+ "data_download": "2026-12-25"
+}

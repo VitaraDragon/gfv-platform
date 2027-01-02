@@ -1,0 +1,1112 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016059",
+ "nome_prodotto": "INFISS",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016059-00001",
+   "coltura": "POMODORO (in campo e serra)",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Macrosiphum euphorbiae, Myzus persicae, Aphis gossypii)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 50,
+     "max": 166,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per pomodoro, melanzana, zucchino, cetriolo, cetriolino, melone, cocomero e fragola",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016059-00002",
+   "coltura": "POMODORO (in campo e serra)",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Helicoverpa armigera, Chrysodeixis chalcites, Agrotis segetum, Autographa gamma, Spodoptera exigua, Spodoptera littoralis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 50,
+     "max": 166,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per pomodoro, melanzana, zucchino, cetriolo, cetriolino, melone, cocomero e fragola",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016059-00003",
+   "coltura": "MELANZANA (in campo e serra)",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Macrosiphum euphorbiae, Myzus persicae, Aphis gossypii)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 50,
+     "max": 166,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per pomodoro, melanzana, zucchino, cetriolo, cetriolino, melone, cocomero e fragola",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016059-00004",
+   "coltura": "MELANZANA (in campo e serra)",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Spodoptera littoralis, Helicoverpa armigera)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 50,
+     "max": 166,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per pomodoro, melanzana, zucchino, cetriolo, cetriolino, melone, cocomero e fragola",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016059-00005",
+   "coltura": "ZUCCHINO (in campo e serra)",
+   "colture": [
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis gossypii, Myzus persicae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 50,
+     "max": 166,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per pomodoro, melanzana, zucchino, cetriolo, cetriolino, melone, cocomero e fragola",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016059-00006",
+   "coltura": "ZUCCHINO (in campo e serra)",
+   "colture": [
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Helicoverpa armigera, Autographa gamma, Spodoptera littoralis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 50,
+     "max": 166,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per pomodoro, melanzana, zucchino, cetriolo, cetriolino, melone, cocomero e fragola",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016059-00007",
+   "coltura": "CETRIOLO e CETRIOLINO (in campo e serra)",
+   "colture": [
+    "cetriolo",
+    "cetriolino"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis gossypii, Hyperomyzus lactucae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 50,
+     "max": 166,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per pomodoro, melanzana, zucchino, cetriolo, cetriolino, melone, cocomero e fragola",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016059-00008",
+   "coltura": "CETRIOLO e CETRIOLINO (in campo e serra)",
+   "colture": [
+    "cetriolo",
+    "cetriolino"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Agrotis ipsilon, Agrotis segetum, Helicoverpa armigera, Spodoptera sp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 50,
+     "max": 166,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per pomodoro, melanzana, zucchino, cetriolo, cetriolino, melone, cocomero e fragola",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016059-00009",
+   "coltura": "MELONE (in campo)",
+   "colture": [
+    "melone"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis gossypii, Myzus persicae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 50,
+     "max": 166,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per pomodoro, melanzana, zucchino, cetriolo, cetriolino, melone, cocomero e fragola",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016059-00010",
+   "coltura": "MELONE (in campo)",
+   "colture": [
+    "melone"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Autographa gamma, Helicoverpa armigera, Spodoptera littoralis, Spodoptera exigua, Agrotis ipsilon, Agrotis segetum)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 50,
+     "max": 166,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per pomodoro, melanzana, zucchino, cetriolo, cetriolino, melone, cocomero e fragola",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016059-00011",
+   "coltura": "COCOMERO (in campo)",
+   "colture": [
+    "cocomero"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis gossypii, Macrosiphum euphorbiae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 50,
+     "max": 166,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per pomodoro, melanzana, zucchino, cetriolo, cetriolino, melone, cocomero e fragola",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016059-00012",
+   "coltura": "COCOMERO (in campo)",
+   "colture": [
+    "cocomero"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Autographa gamma, Helicoverpa armigera, Spodoptera littoralis, Spodoptera exigua)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 50,
+     "max": 166,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per pomodoro, melanzana, zucchino, cetriolo, cetriolino, melone, cocomero e fragola",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016059-00013",
+   "coltura": "CAVOLFIORI, CAVOLI BROCCOLI (in campo)",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Brevicoryne brassicae, Lipaphis erysimi, Myzus persicae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 50,
+     "max": 166,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per cavolfiori e cavoli broccoli",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016059-00014",
+   "coltura": "CAVOLFIORI, CAVOLI BROCCOLI (in campo)",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": null,
+   "avversita": "Larve di lepidotteri (Pieris brassicae, Pieris rapae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 50,
+     "max": 166,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per cavolfiori e cavoli broccoli",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016059-00015",
+   "coltura": "CAVOLFIORI, CAVOLI BROCCOLI (in campo)",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Agrotis ipsilon, Agrotis segetum, Helicoperva amigera, Mamestra brassicae, Spodoptera littoralis, Autographa gamma, Plutella xylostella)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 50,
+     "max": 166,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per cavolfiori e cavoli broccoli",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016059-00016",
+   "coltura": "OLIVO da tavola e per la produzione di olio",
+   "colture": [
+    "olivo da tavola",
+    "per la produzione di olio"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola (Prays oleae)",
+   "epoca": "in fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "40-50 ml/hl (0,4 l/ha)",
+     "min": 0.4,
+     "max": 0.4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "40-50 ml/hl (0,4 l/ha)",
+     "min": 40,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Su olivo sospendere i trattamenti alla fine della fioritura.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "alla fine della fioritura",
+     "testo": "alla fine della fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "È consentito un solo trattamento in fioritura",
+     "numero": 1,
+     "periodo": "",
+     "condizione": "in fioritura"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016059-00017",
+   "coltura": "FRAGOLA (in campo)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis gossypii, Aphis ruborum, Aulacorthum solani, Chaestosiphon fragaefolii, Myzus persicae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 50,
+     "max": 166,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per pomodoro, melanzana, zucchino, cetriolo, cetriolino, melone, cocomero e fragola",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016059-00018",
+   "coltura": "FRAGOLA (in campo)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Agrotis ipsilon)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50-166 ml/hl (0,5 l/ha)",
+     "min": 50,
+     "max": 166,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per pomodoro, melanzana, zucchino, cetriolo, cetriolino, melone, cocomero e fragola",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 2 ad intervalli di 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "LAINCO S.A.",
+ "data_etichetta": "17/07/2026",
+ "data_estrazione": "2027-01-02",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16059",
+ "etichetta_id": "46669",
+ "data_download": "2026-12-25"
+}

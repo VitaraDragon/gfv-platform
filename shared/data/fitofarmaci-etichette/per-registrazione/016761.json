@@ -1,0 +1,1465 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016761",
+ "nome_prodotto": "DELMUR",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016761-00001",
+   "coltura": "Pomacee (melo, pero, cotogno, nespolo, nespolo del Giappone, nashi)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo",
+    "nashi"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Afidi (Aphis pomi, Aphis spiraecola, Aphis fabae, Aphis gossypii, Eriosoma lanigerum, Macrosiphum euphorbiae, Myzus persicae, Rhopalosiphum insertum, Dysaphis plantaginea), Carpocapsa (Cydia pomonella), Mosca della frutta (Ceratitis capitata)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 50 ml/hl (500 ml/ha) in 1000 l/ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 50 ml/hl (500 ml/ha) in 1000 l/ha di acqua.",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima del raccolto su pomacee",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016761-00002",
+   "coltura": "Drupacee (pesco, nettarine, albicocco, susino)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Afidi (Myzus sp.), Mosca della frutta (Ceratitis capitata)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 50 ml/hl (500 ml/ha) in 1000 l/ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 50 ml/hl (500 ml/ha) in 1000 l/ha di acqua.",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima del raccolto su pomacee, drupacee",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016761-00003",
+   "coltura": "Mandorlo",
+   "colture": [
+    "mandorlo"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Myzus sp., Myzus persicae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 50 ml/hl (500 ml/ha) in 1000 l/ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 50 ml/hl (500 ml/ha) in 1000 l/ha di acqua.",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 giorni prima del raccolto su agrumi, mandorlo, mais e cotone;",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016761-00004",
+   "coltura": "Vite (da tavola e da vino)",
+   "colture": [
+    "vite da tavola",
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "Tignoletta (Lobesia botrana)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 50-62,5 ml/hl (500 ml/ha) in 800-1000 l/ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 50-62,5 ml/hl (500 ml/ha) in 800-1000 l/ha di acqua.",
+     "min": 50,
+     "max": 62.5,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima del raccolto su pomacee, drupacee, vite",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016761-00005",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola (Prays oleae)",
+   "epoca": "Intervenire a inizio fioritura (generazione antofaga) o immediatamente dopo la formazione delle prime olive (generazione carpofaga) nell’intervallo tra l’ovideposizione e l’incubazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 30-40 ml/hl (300-400 ml/ha). Volume d’acqua 1000 l/ha.",
+     "min": 300,
+     "max": 400,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 30-40 ml/hl (300-400 ml/ha). Volume d’acqua 1000 l/ha.",
+     "min": 30,
+     "max": 40,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 1 trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016761-00006",
+   "coltura": "Agrumi (arancio, limone, mandarino, pompelmo)",
+   "colture": [
+    "arancio",
+    "limone",
+    "mandarino",
+    "pompelmo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Afidi (Myzus persicae), Cocciniglia mezzo grano di pepe (Saissetia oleae), Mosca della frutta (Ceratitis capitata)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 50 ml/hl (500 ml/ha) in 1000 l/ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 50 ml/hl (500 ml/ha) in 1000 l/ha di acqua.",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 giorni prima del raccolto su agrumi, mandorlo, mais e cotone;",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 1 trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016761-00007",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Dorifora (Leptinotarsa decemlineata)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "500 ml/ha in 600-1000 l/ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima del raccolto su pomacee, drupacee, vite, patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016761-00008",
+   "coltura": "Pomodoro, Melanzana",
+   "colture": [
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis gossypii, Macrosiphum euphorbiae, Myzus persicae), Nottue (Helicoverpa armigera, Spodoptera sp., Spodoptera exigua, Spodoptera littoralis, Agrotis segetum, Heliothis sp., Chrysodeixis calcite, Autographa gamma), Tignola del pomodoro (Tuta absoluta)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 50,
+     "max": 133,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto su fragola, pomodoro, peperone, melanzana",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016761-00009",
+   "coltura": "Peperone",
+   "colture": [
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis gossypii, Myzus persicae, Anuraphis cardui, Hyperomyzus lactucae), Nottue (Helicoverpa armigera, Spodoptera sp., Agrotis sp.), Dorifora (Leptinotarsa decemlineata), Cimice verdastra (Nezara viridula), Mosca bianca (Trialeurodes vaporariorum)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 50,
+     "max": 133,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto su fragola, pomodoro, peperone",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016761-00010",
+   "coltura": "Zucchino",
+   "colture": [
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis gossypii, Myzus persicae), Nottue (Helicoverpa armigera, Spodoptera littoralis, Autographa gamma)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 50,
+     "max": 133,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto su fragola, pomodoro, peperone, melanzana, cetriolo, cetriolino, zucchino",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016761-00011",
+   "coltura": "Cetriolo, cetriolino",
+   "colture": [
+    "cetriolo",
+    "cetriolino"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis gossypii, Hyperomyzus lactucae), Nottue (Agrotis ipisilon, Agrotis segetum, Helicoverpa armigera, Spodoptera sp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 50,
+     "max": 133,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto su fragola, pomodoro, peperone, melanzana, cetriolo, cetriolino",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016761-00012",
+   "coltura": "Melone",
+   "colture": [
+    "melone"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis gossypii, Myzus persicae), Nottue (Autographa gamma, Agrotis sp., Helicoverpa armigera, Spodoptera littoralis, Spodoptera exigua, Agrotis ipsilon, Agrotis segetum)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 50,
+     "max": 133,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto su fragola, pomodoro, peperone, melanzana, cetriolo, cetriolino, zucchino, melone",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016761-00013",
+   "coltura": "Cocomero",
+   "colture": [
+    "cocomero"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis gossypii, Macrosiphum euphorbiae), Nottue (Autographa gamma, Helicoverpa armigera, Spodoptera littoralis, Spodoptera exigua)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 50,
+     "max": 133,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto su fragola, pomodoro, peperone, melanzana, cetriolo, cetriolino, zucchino, melone, cocomero",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016761-00014",
+   "coltura": "Cipolla, Porro, Aglio",
+   "colture": [
+    "cipolla",
+    "porro",
+    "aglio"
+   ],
+   "gruppo": null,
+   "avversita": "Tripidi (Thrips tabaci), Nottue (Agrotis sp., Agrotis segetum)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 50,
+     "max": 133,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima del raccolto su pomacee, drupacee, vite, patata, cavolfiore, broccoli, pisello, fagiolo, lenticchia, cece, fava, aglio, cipolla, porro",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016761-00015",
+   "coltura": "Erba medica",
+   "colture": [
+    "erba medica"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Acyrthosiphon pisum, Apion pisi), Punteruolo della medica (Hypera postica)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-100 ml/hl (500 ml/ha) in 500-1000 l/ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-100 ml/hl (500 ml/ha) in 500-1000 l/ha di acqua.",
+     "min": 50,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima del raccolto su erba medica;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016761-00016",
+   "coltura": "Colza",
+   "colture": [
+    "colza"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Brevicoryne brassicae), Nottue",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 83 ml/hl (500 ml/ha) in 600 l/ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 83 ml/hl (500 ml/ha) in 600 l/ha di acqua.",
+     "min": 83,
+     "max": 83,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "45 giorni prima del raccolto su colza;",
+     "giorni": 45,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016761-00017",
+   "coltura": "Fragola",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis gossypii, Aphis ruborum, Aulacorthum solani, Chaestosiphon fragaefolii, Myzus persicae), Nottue (Agrotis ipsilon)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 50,
+     "max": 133,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto su fragola",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016761-00018",
+   "coltura": "Pisello",
+   "colture": [
+    "pisello"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Acyrthosiphon pisum, Aphis fabae), Sitona del pisello (Sitona spp.), Tignola (Laspeyresia nigricana), Tripide (Thrips angusticeps), Nottue (Agrotis sp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 50,
+     "max": 133,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima del raccolto su pomacee, drupacee, vite, patata, cavolfiore, broccoli, pisello",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016761-00019",
+   "coltura": "Cavolfiore, Broccoli",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Myzus persicae, Brevicoryne brassicae, Lipaphis erysimi), Cavolaia (Pieris brassicae, Pieris Rapae), Nottue (Agrotis ipsilon, Agrotis segetum, Helicoperva amigera, Mamestra brassicae, Spodoptera littoralis, Plusia gamma), Tignola del cavolo (Plutella xylostella)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 50,
+     "max": 133,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima del raccolto su pomacee, drupacee, vite, patata, cavolfiore, broccoli",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016761-00020",
+   "coltura": "Lattughe",
+   "colture": [
+    "lattuga"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Nasonovia ribis-nigri, Hyperomyzus lactucae), Nottue (Agrotis sp., Helicoverpa armigera, Spodoptera exigua, Chrysodeixis chalcites)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 50,
+     "max": 133,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima del raccolto su pomacee, drupacee, vite, patata, cavolfiore, broccoli, pisello, fagiolo, lenticchia, cece, fava, aglio, cipolla, porro e lattughe;",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016761-00021",
+   "coltura": "Spinacio",
+   "colture": [
+    "spinacio"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Nasonovia ribis-nigri, Hyperomyzus lactucae), Nottue (Agrotis sp., Helicoverpa armigera, Spodoptera exigua, Chrysodeixis chalcites)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 50,
+     "max": 133,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto su fragola, pomodoro, peperone, melanzana, cetriolo, cetriolino, zucchino, melone, cocomero, spinacio.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016761-00022",
+   "coltura": "Legumi (Fagiolo, Fava, Lenticchia, Cece)",
+   "colture": [
+    "fagiolo",
+    "fava",
+    "lenticchia",
+    "cece"
+   ],
+   "gruppo": "legumi",
+   "avversita": "Afidi (Myzus persicae, Aphis sp.), Nottue (Helicoverpa armigera, Agrotis spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 50,
+     "max": 133,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima del raccolto su pomacee, drupacee, vite, patata, cavolfiore, broccoli, pisello, fagiolo, lenticchia, cece, fava",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016761-00023",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "Piralide (Ostrinia nubilalis), Sesamia (Sesamia nonagroides), Nottue (Agrotis sp., Agrotis segetum, Spodoptera sp., Helicoverpa armigera), Afidi (Rhopalosiphum padi, Sitobion avenae), Diabrotica del mais (Diabrotica virgifera)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-100 ml/hl (500 ml/ha) in 500-1000 l/ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-100 ml/hl (500 ml/ha) in 500-1000 l/ha di acqua.",
+     "min": 50,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 giorni prima del raccolto su agrumi, mandorlo, mais e cotone;",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016761-00024",
+   "coltura": "Cotone",
+   "colture": [
+    "cotone"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola (Pectinophora gossypiella), Nottue (Helicoverpa armigera, Agrotis sp., Spodoptera sp.), Mosca bianca del cotone (Bemisia tabaci), Cicalina (Empoasca sp.), Afidi (Aphis gossypii)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi d’impiego: 50-133 ml/hl (500 ml/ha) in 300-1000 l/ha di acqua.",
+     "min": 50,
+     "max": 133,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 giorni prima del raccolto su agrumi, mandorlo, mais e cotone;",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo due trattamenti distanziati di 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "RAINBOW AGROSCIENCES EUROPE S.A.U.",
+ "data_etichetta": "27/11/2025",
+ "data_estrazione": "2027-01-02",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16761",
+ "etichetta_id": "45746",
+ "data_download": "2026-12-26"
+}

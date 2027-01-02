@@ -1,0 +1,286 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "011396",
+ "nome_prodotto": "WIRK",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "011396-00001",
+   "coltura": "POMACEE (melo, pero, cotogne, nespole)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "",
+   "epoca": "tra metà novembre ed inizio febbraio",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Il diserbo deve essere localizzato sulla fila alla dose di 1,2-2.5 l/ha della superficie effettivamente trattata.",
+     "min": 1.2,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "Pre e post-emergenza di infestazioni composte prevalentemente da specie annuali"
+    },
+    {
+     "pagina": 1,
+     "citazione": "il prodotto va preferibilmente impiegato alla dose di 0,3-0,5 l/ha in miscela con erbicidi a base di Glifosate o Glufosinate ammonio.",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": "Su malerbe annuali più sviluppate o poliennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 180 GIORNI PRIMA DELLA RACCOLTA PER POMACEE, DRUPACEE E VITE",
+     "giorni": 180,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare 1 solo trattamento all’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011396-00002",
+   "coltura": "DRUPACEE (pesco, nettarino, albicocco, ciliegio, susino)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "",
+   "epoca": "tra metà novembre ed inizio febbraio",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Il diserbo deve essere localizzato sulla fila alla dose di 1,2-2.5 l/ha della superficie effettivamente trattata.",
+     "min": 1.2,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "Pre e post-emergenza di infestazioni composte prevalentemente da specie annuali"
+    },
+    {
+     "pagina": 1,
+     "citazione": "il prodotto va preferibilmente impiegato alla dose di 0,3-0,5 l/ha in miscela con erbicidi a base di Glifosate o Glufosinate ammonio.",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": "Su malerbe annuali più sviluppate o poliennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 180 GIORNI PRIMA DELLA RACCOLTA PER POMACEE, DRUPACEE E VITE",
+     "giorni": 180,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare 1 solo trattamento all’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011396-00003",
+   "coltura": "AGRUMI (arancio, limone, pompelmo, mandarino)",
+   "colture": [
+    "arancio",
+    "limone",
+    "pompelmo",
+    "mandarino"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "",
+   "epoca": "tra l’ultima decade di settembre e prima decade di maggio",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Il diserbo deve essere localizzato sulla fila alla dose di 1,2-2.5 l/ha della superficie effettivamente trattata.",
+     "min": 1.2,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "Pre e post-emergenza di infestazioni composte prevalentemente da specie annuali"
+    },
+    {
+     "pagina": 1,
+     "citazione": "il prodotto va preferibilmente impiegato alla dose di 0,3-0,5 l/ha in miscela con erbicidi a base di Glifosate o Glufosinate ammonio.",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": "Su malerbe annuali più sviluppate o poliennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "21 GIORNI PRIMA DELLA RACCOLTA PER AGRUMI",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare 1 solo trattamento all’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011396-00004",
+   "coltura": "VITE (da vino e da tavola)",
+   "colture": [
+    "vite da vino",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "tra metà novembre ed inizio febbraio",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Il diserbo deve essere localizzato sulla fila alla dose di 1,2-2.5 l/ha della superficie effettivamente trattata.",
+     "min": 1.2,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "Pre e post-emergenza di infestazioni composte prevalentemente da specie annuali"
+    },
+    {
+     "pagina": 1,
+     "citazione": "il prodotto va preferibilmente impiegato alla dose di 0,3-0,5 l/ha in miscela con erbicidi a base di Glifosate o Glufosinate ammonio.",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": "Su malerbe annuali più sviluppate o poliennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 180 GIORNI PRIMA DELLA RACCOLTA PER POMACEE, DRUPACEE E VITE",
+     "giorni": 180,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare 1 solo trattamento all’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011396-00005",
+   "coltura": "OLIVO (da tavola)",
+   "colture": [
+    "olivo da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "tra l’ultima decade di settembre e prima decade di maggio",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Il diserbo deve essere localizzato sulla fila alla dose di 1,2-2.5 l/ha della superficie effettivamente trattata.",
+     "min": 1.2,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "Pre e post-emergenza di infestazioni composte prevalentemente da specie annuali"
+    },
+    {
+     "pagina": 1,
+     "citazione": "il prodotto va preferibilmente impiegato alla dose di 0,3-0,5 l/ha in miscela con erbicidi a base di Glifosate o Glufosinate ammonio.",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": "Su malerbe annuali più sviluppate o poliennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "7 GIORNI PRIMA DELLA RACCOLTA PER OLIVO DA TAVOLA",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare 1 solo trattamento all’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "AGROWIN BIOSCIENCES S.R.L.",
+ "data_etichetta": "08/02/2023",
+ "data_estrazione": "2027-01-02",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 11396",
+ "etichetta_id": "40378",
+ "data_download": "2026-12-26"
+}

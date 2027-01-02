@@ -1,0 +1,390 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "011701",
+ "nome_prodotto": "BOTANIGARD OD",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "011701-00001",
+   "coltura": "FRAGOLA in serra",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Aleurodidi (Bemisia tabaci, Bemisia argentifolii, Trialeurodes vaporariorum), Tripidi (Frankliniella occidentalis, Thrips spp.) Afidi (Aphis gossypii, Aphis spiraecola), Acari (Tetranychus urticae)",
+   "epoca": "all’inizio dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,75–1,5",
+     "min": 0.75,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "6-10",
+     "numero": 10,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripetendo l’intervento a 5-7 giorni di distanza.",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011701-00002",
+   "coltura": "ZUCCHINO, CETRIOLO, ZUCCA, MELONE e ANGURIA in serra",
+   "colture": [
+    "zucchino",
+    "cetriolo",
+    "zucca",
+    "melone",
+    "cocomero"
+   ],
+   "gruppo": null,
+   "avversita": "Aleurodidi (Bemisia tabaci, Bemisia argentifolii, Trialeurodes vaporariorum), Tripidi (Frankliniella occidentalis, Thrips spp.) Afidi (Aphis gossypii, Aphis spiraecola), Acari (Tetranychus urticae)",
+   "epoca": "all’inizio dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,6–1,9",
+     "min": 0.6,
+     "max": 1.9,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3-6",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripetendo l’intervento a 5-7 giorni di distanza.",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011701-00003",
+   "coltura": "PEPERONE e POMODORO in serra",
+   "colture": [
+    "peperone",
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Aleurodidi (Bemisia tabaci, Bemisia argentifolii, Trialeurodes vaporariorum), Tripidi (Frankliniella occidentalis, Thrips spp.) Afidi (Aphis gossypii, Aphis spiraecola), Acari (Tetranychus urticae)",
+   "epoca": "all’inizio dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,6–1,9",
+     "min": 0.6,
+     "max": 1.9,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3-6",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripetendo l’intervento a 5-7 giorni di distanza.",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011701-00004",
+   "coltura": "MELANZANA in serra",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Aleurodidi (Bemisia tabaci, Bemisia argentifolii, Trialeurodes vaporariorum), Tripidi (Frankliniella occidentalis, Thrips spp.) Afidi (Aphis gossypii, Aphis spiraecola), Acari (Tetranychus urticae)",
+   "epoca": "all’inizio dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,6–1,9",
+     "min": 0.6,
+     "max": 1.9,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "6-10",
+     "numero": 10,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripetendo l’intervento a 5-7 giorni di distanza.",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011701-00005",
+   "coltura": "FLOREALI ED ORNAMENTALI in serra",
+   "colture": [
+    "floreali ed ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Aleurodidi (Bemisia tabaci, Bemisia argentifolii, Trialeurodes vaporariorum), Tripidi (Frankliniella occidentalis, Thrips spp.) Afidi (Aphis gossypii, Aphis spiraecola), Acari (Tetranychus urticae)",
+   "epoca": "all’inizio dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,75–1,5",
+     "min": 0.75,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "6-10",
+     "numero": 10,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripetendo l’intervento a 5-7 giorni di distanza.",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011701-00006",
+   "coltura": "PERO",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Cacopsylla pyri",
+   "epoca": "all’inizio dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,5-2",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3-4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripetendo l’intervento a 5-7 giorni di distanza.",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011701-00007",
+   "coltura": "PESCO, NETTARINO, ALBICOCCO, SUSINO, CILIEGIO",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "susino",
+    "ciliegio"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Myzus persicae, Myzus cerasi, Brachycaudus spp.)",
+   "epoca": "all’inizio dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,5-2",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3-4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripetendo l’intervento a 5-7 giorni di distanza.",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011701-00008",
+   "coltura": "AGRUMI",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Acari (Panonychus spp., Tetranychus spp., Eutetranychus spp.)",
+   "epoca": "all’inizio dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1.5-2",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3-4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripetendo l’intervento a 5-7 giorni di distanza.",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  }
+ ],
+ "titolare": "CERTIS BELCHIM B.V.",
+ "data_etichetta": "03/02/2025",
+ "data_estrazione": "2027-01-02",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 11701",
+ "etichetta_id": "43962",
+ "data_download": "2026-12-26"
+}

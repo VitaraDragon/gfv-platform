@@ -119,6 +119,10 @@
    "nome_prodotto": "Poltiglia Caffaro 20 DF new"
   },
   {
+   "numero_registrazione": "007530",
+   "nome_prodotto": "BIOLID E"
+  },
+  {
    "numero_registrazione": "007700",
    "nome_prodotto": "MATACAR® FL"
   },
@@ -165,6 +169,10 @@
   {
    "numero_registrazione": "008259",
    "nome_prodotto": "LAMDEX EXTRA"
+  },
+  {
+   "numero_registrazione": "008320",
+   "nome_prodotto": "DELFIN"
   },
   {
    "numero_registrazione": "008498",
@@ -287,12 +295,24 @@
    "nome_prodotto": "SOLUTION 20 DISPERSS"
   },
   {
+   "numero_registrazione": "009655",
+   "nome_prodotto": "Primial® WG"
+  },
+  {
    "numero_registrazione": "009679",
    "nome_prodotto": "Kristal 32® WG"
   },
   {
    "numero_registrazione": "009724",
    "nome_prodotto": "TIOWETTING DF"
+  },
+  {
+   "numero_registrazione": "009742",
+   "nome_prodotto": "METAMIX R-LIQUIDO"
+  },
+  {
+   "numero_registrazione": "009758",
+   "nome_prodotto": "COPRANTOL ® WG"
   },
   {
    "numero_registrazione": "009787",
@@ -305,6 +325,10 @@
   {
    "numero_registrazione": "010029",
    "nome_prodotto": "KING"
+  },
+  {
+   "numero_registrazione": "010106",
+   "nome_prodotto": "RIDOMIL GOLD COMBI WP"
   },
   {
    "numero_registrazione": "010117",
@@ -427,6 +451,10 @@
    "nome_prodotto": "METIX COMBI"
   },
   {
+   "numero_registrazione": "011044",
+   "nome_prodotto": "TUREX®"
+  },
+  {
    "numero_registrazione": "011070",
    "nome_prodotto": "TIOGOLD DISPERSS"
   },
@@ -479,6 +507,10 @@
    "nome_prodotto": "BEETLE"
   },
   {
+   "numero_registrazione": "011396",
+   "nome_prodotto": "WIRK"
+  },
+  {
    "numero_registrazione": "011402",
    "nome_prodotto": "MELODY COMBI"
   },
@@ -523,6 +555,10 @@
    "nome_prodotto": "LASER"
   },
   {
+   "numero_registrazione": "011701",
+   "nome_prodotto": "BOTANIGARD OD"
+  },
+  {
    "numero_registrazione": "011711",
    "nome_prodotto": "MEXIRAM HI BIO®"
   },
@@ -545,6 +581,10 @@
   {
    "numero_registrazione": "011857",
    "nome_prodotto": "MIDAURIL COMBI"
+  },
+  {
+   "numero_registrazione": "011870",
+   "nome_prodotto": "CUPRITAL SDI"
   },
   {
    "numero_registrazione": "011872",
@@ -599,6 +639,10 @@
    "nome_prodotto": "HELIOCUIVRE"
   },
   {
+   "numero_registrazione": "012172",
+   "nome_prodotto": "FERRAMOL"
+  },
+  {
    "numero_registrazione": "012202",
    "nome_prodotto": "ZEMIX® R WG"
   },
@@ -609,6 +653,10 @@
   {
    "numero_registrazione": "012323",
    "nome_prodotto": "VEBIZOLFO WG"
+  },
+  {
+   "numero_registrazione": "012385",
+   "nome_prodotto": "ARMETIL COBRE SC"
   },
   {
    "numero_registrazione": "012395",
@@ -725,6 +773,10 @@
   {
    "numero_registrazione": "012888",
    "nome_prodotto": "LEPINOX® PLUS"
+  },
+  {
+   "numero_registrazione": "012889",
+   "nome_prodotto": "AVOGADRO"
   },
   {
    "numero_registrazione": "012916",
@@ -875,6 +927,10 @@
    "nome_prodotto": "PLAYER GR"
   },
   {
+   "numero_registrazione": "013263",
+   "nome_prodotto": "BORDORAM 20 WG"
+  },
+  {
    "numero_registrazione": "013285",
    "nome_prodotto": "SEVERAL"
   },
@@ -891,12 +947,20 @@
    "nome_prodotto": "SULFY 80 WDG"
   },
   {
+   "numero_registrazione": "013324",
+   "nome_prodotto": "CUPRIZOL S"
+  },
+  {
    "numero_registrazione": "013329",
    "nome_prodotto": "OmnexTM10 EC"
   },
   {
    "numero_registrazione": "013367",
    "nome_prodotto": "DIVO"
+  },
+  {
+   "numero_registrazione": "013378",
+   "nome_prodotto": "ORTIVA® TOP"
   },
   {
    "numero_registrazione": "013382",
@@ -963,6 +1027,10 @@
    "nome_prodotto": "PERGADO®F"
   },
   {
+   "numero_registrazione": "013647",
+   "nome_prodotto": "NEORAM BLU WG"
+  },
+  {
    "numero_registrazione": "013648",
    "nome_prodotto": "Siaram 20 WG"
   },
@@ -1013,6 +1081,10 @@
   {
    "numero_registrazione": "013817",
    "nome_prodotto": "ALIAL WG"
+  },
+  {
+   "numero_registrazione": "013838",
+   "nome_prodotto": "XEDAVIR"
   },
   {
    "numero_registrazione": "013856",
@@ -1203,12 +1275,20 @@
    "nome_prodotto": "COMET ® 250 EC"
   },
   {
+   "numero_registrazione": "014785",
+   "nome_prodotto": "DRISCOLL"
+  },
+  {
    "numero_registrazione": "014794",
    "nome_prodotto": "AVALON SC"
   },
   {
    "numero_registrazione": "014801",
    "nome_prodotto": "ADMIRAL GOLD"
+  },
+  {
+   "numero_registrazione": "014809",
+   "nome_prodotto": "NovaRam Tri HiBio®"
   },
   {
    "numero_registrazione": "014830",
@@ -1235,8 +1315,20 @@
    "nome_prodotto": "CORUM"
   },
   {
+   "numero_registrazione": "014898",
+   "nome_prodotto": "POLECI"
+  },
+  {
    "numero_registrazione": "014899",
    "nome_prodotto": "ORISCUS"
+  },
+  {
+   "numero_registrazione": "014900",
+   "nome_prodotto": "KENKIO"
+  },
+  {
+   "numero_registrazione": "014913",
+   "nome_prodotto": "BIOTRIX"
   },
   {
    "numero_registrazione": "014914",
@@ -1263,6 +1355,10 @@
    "nome_prodotto": "TAKUMI"
   },
   {
+   "numero_registrazione": "014945",
+   "nome_prodotto": "ASCOT"
+  },
+  {
    "numero_registrazione": "014947",
    "nome_prodotto": "TRUSTEE 450™"
   },
@@ -1273,6 +1369,14 @@
   {
    "numero_registrazione": "014980",
    "nome_prodotto": "Affinity® Plus"
+  },
+  {
+   "numero_registrazione": "015008",
+   "nome_prodotto": "LBG-01F34"
+  },
+  {
+   "numero_registrazione": "015013",
+   "nome_prodotto": "NATRIA Lumachicida"
   },
   {
    "numero_registrazione": "015023",
@@ -1297,6 +1401,10 @@
   {
    "numero_registrazione": "015083",
    "nome_prodotto": "AUDACE®"
+  },
+  {
+   "numero_registrazione": "015084",
+   "nome_prodotto": "DRUM"
   },
   {
    "numero_registrazione": "015101",
@@ -1351,6 +1459,10 @@
    "nome_prodotto": "SAKURA®"
   },
   {
+   "numero_registrazione": "015200",
+   "nome_prodotto": "QUALY"
+  },
+  {
    "numero_registrazione": "015201",
    "nome_prodotto": "FLOXY® 400 SC"
   },
@@ -1369,6 +1481,10 @@
   {
    "numero_registrazione": "015229",
    "nome_prodotto": "STOPPER P"
+  },
+  {
+   "numero_registrazione": "015232",
+   "nome_prodotto": "CUSTODIA ULTRA"
   },
   {
    "numero_registrazione": "015235",
@@ -1519,6 +1635,10 @@
    "nome_prodotto": "DIZOLE"
   },
   {
+   "numero_registrazione": "015417",
+   "nome_prodotto": "DITTO"
+  },
+  {
    "numero_registrazione": "015419",
    "nome_prodotto": "ELECTIS® R FLOW"
   },
@@ -1535,12 +1655,20 @@
    "nome_prodotto": "CIDELY"
   },
   {
+   "numero_registrazione": "015451",
+   "nome_prodotto": "ELIOS WG TOP"
+  },
+  {
    "numero_registrazione": "015491",
    "nome_prodotto": "SWORD UP"
   },
   {
    "numero_registrazione": "015494",
    "nome_prodotto": "DELSTAR"
+  },
+  {
+   "numero_registrazione": "015498",
+   "nome_prodotto": "ARPEL DUO"
   },
   {
    "numero_registrazione": "015513",
@@ -1563,8 +1691,16 @@
    "nome_prodotto": "MERLIN® FLEXX XTRA"
   },
   {
+   "numero_registrazione": "015554",
+   "nome_prodotto": "PROMANAL NEU"
+  },
+  {
    "numero_registrazione": "015566",
    "nome_prodotto": "VISION® PLUS"
+  },
+  {
+   "numero_registrazione": "015567",
+   "nome_prodotto": "BELPROIL-A"
   },
   {
    "numero_registrazione": "015574",
@@ -1651,6 +1787,10 @@
    "nome_prodotto": "CLOCY-CU"
   },
   {
+   "numero_registrazione": "015779",
+   "nome_prodotto": "ABANTO"
+  },
+  {
    "numero_registrazione": "015780",
    "nome_prodotto": "OSSICLOR 50 PB GREEN"
   },
@@ -1691,6 +1831,10 @@
    "nome_prodotto": "LAIZOX"
   },
   {
+   "numero_registrazione": "015876",
+   "nome_prodotto": "LEGADO"
+  },
+  {
    "numero_registrazione": "015888",
    "nome_prodotto": "AZOX 25 SC"
   },
@@ -1703,8 +1847,16 @@
    "nome_prodotto": "ALFIL WG"
   },
   {
+   "numero_registrazione": "015898",
+   "nome_prodotto": "FILAL WG"
+  },
+  {
    "numero_registrazione": "015901",
    "nome_prodotto": "ERCOLE"
+  },
+  {
+   "numero_registrazione": "015910",
+   "nome_prodotto": "KARAKAS"
   },
   {
    "numero_registrazione": "015911",
@@ -1757,6 +1909,10 @@
   {
    "numero_registrazione": "016054",
    "nome_prodotto": "SINSTAR"
+  },
+  {
+   "numero_registrazione": "016059",
+   "nome_prodotto": "INFISS"
   },
   {
    "numero_registrazione": "016064",
@@ -1825,6 +1981,10 @@
   {
    "numero_registrazione": "016205",
    "nome_prodotto": "MEXIRAM IDRO 20 HIBIO"
+  },
+  {
+   "numero_registrazione": "016210",
+   "nome_prodotto": "PowerRam Idro 20 HiBio®"
   },
   {
    "numero_registrazione": "016224",
@@ -1939,6 +2099,10 @@
    "nome_prodotto": "CALLICORE"
   },
   {
+   "numero_registrazione": "016420",
+   "nome_prodotto": "EXPEDIENT 10 EC"
+  },
+  {
    "numero_registrazione": "016422",
    "nome_prodotto": "SPIROSTAR"
   },
@@ -2035,6 +2199,10 @@
    "nome_prodotto": "FOSIKA"
   },
   {
+   "numero_registrazione": "016625",
+   "nome_prodotto": "MAINSPRING®"
+  },
+  {
    "numero_registrazione": "016643",
    "nome_prodotto": "SUCCESS® GR"
   },
@@ -2063,8 +2231,16 @@
    "nome_prodotto": "REVOLUTION"
   },
   {
+   "numero_registrazione": "016734",
+   "nome_prodotto": "T34 BIOCONTROL"
+  },
+  {
    "numero_registrazione": "016749",
    "nome_prodotto": "FOLPAN ENERGY"
+  },
+  {
+   "numero_registrazione": "016761",
+   "nome_prodotto": "DELMUR"
   },
   {
    "numero_registrazione": "016763",
@@ -2183,6 +2359,10 @@
    "nome_prodotto": "DISCO"
   },
   {
+   "numero_registrazione": "016874",
+   "nome_prodotto": "OPTIX® 80 DISPERSS®"
+  },
+  {
    "numero_registrazione": "016889",
    "nome_prodotto": "ELECTIS ZR WDG"
   },
@@ -2255,6 +2435,10 @@
    "nome_prodotto": "TIXAL TRI"
   },
   {
+   "numero_registrazione": "017049",
+   "nome_prodotto": "VOYAGER"
+  },
+  {
    "numero_registrazione": "017058",
    "nome_prodotto": "ROMEO®"
   },
@@ -2303,6 +2487,10 @@
    "nome_prodotto": "ZAKEO®250 SC"
   },
   {
+   "numero_registrazione": "017111",
+   "nome_prodotto": "FLOVINE"
+  },
+  {
    "numero_registrazione": "017112",
    "nome_prodotto": "DIFCOR®"
   },
@@ -2349,6 +2537,10 @@
   {
    "numero_registrazione": "017205",
    "nome_prodotto": "CIDIAL"
+  },
+  {
+   "numero_registrazione": "017210",
+   "nome_prodotto": "PLANTOIL"
   },
   {
    "numero_registrazione": "017211",
@@ -2403,6 +2595,10 @@
    "nome_prodotto": "RODEO® PLUS"
   },
   {
+   "numero_registrazione": "017291",
+   "nome_prodotto": "HARPUN"
+  },
+  {
    "numero_registrazione": "017293",
    "nome_prodotto": "DIAGONAL"
   },
@@ -2413,6 +2609,14 @@
   {
    "numero_registrazione": "017296",
    "nome_prodotto": "TARLYS"
+  },
+  {
+   "numero_registrazione": "017298",
+   "nome_prodotto": "MARQUIS"
+  },
+  {
+   "numero_registrazione": "017307",
+   "nome_prodotto": "TAZER®"
   },
   {
    "numero_registrazione": "017309",
@@ -2451,8 +2655,16 @@
    "nome_prodotto": "ARPEL WG"
   },
   {
+   "numero_registrazione": "017355",
+   "nome_prodotto": "ECOFOX"
+  },
+  {
    "numero_registrazione": "017358",
    "nome_prodotto": "BLAISE ULTRA"
+  },
+  {
+   "numero_registrazione": "017368",
+   "nome_prodotto": "ALETIL DF"
   },
   {
    "numero_registrazione": "017371",
@@ -2471,8 +2683,16 @@
    "nome_prodotto": "WARDEN C"
   },
   {
+   "numero_registrazione": "017389",
+   "nome_prodotto": "SHARK PF"
+  },
+  {
    "numero_registrazione": "017398",
    "nome_prodotto": "DOMITREL 400 CS"
+  },
+  {
+   "numero_registrazione": "017403",
+   "nome_prodotto": "BLOSSOM PROTECT™ New"
   },
   {
    "numero_registrazione": "017407",
@@ -2503,6 +2723,10 @@
    "nome_prodotto": "DRIBBLING EC®"
   },
   {
+   "numero_registrazione": "017441",
+   "nome_prodotto": "EFFIELD SC"
+  },
+  {
    "numero_registrazione": "017443",
    "nome_prodotto": "Microsap® Cu Plus"
   },
@@ -2515,6 +2739,10 @@
    "nome_prodotto": "ORONDIS"
   },
   {
+   "numero_registrazione": "017465",
+   "nome_prodotto": "CAMPLAN"
+  },
+  {
    "numero_registrazione": "017469",
    "nome_prodotto": "Taegro"
   },
@@ -2525,6 +2753,14 @@
   {
    "numero_registrazione": "017472",
    "nome_prodotto": "JADE"
+  },
+  {
+   "numero_registrazione": "017479",
+   "nome_prodotto": "TRIBASIC FLOW NEW"
+  },
+  {
+   "numero_registrazione": "017489",
+   "nome_prodotto": "BELTHIRUL"
   },
   {
    "numero_registrazione": "017497",
@@ -2569,6 +2805,10 @@
   {
    "numero_registrazione": "017544",
    "nome_prodotto": "KABUL"
+  },
+  {
+   "numero_registrazione": "017548",
+   "nome_prodotto": "CRISEI"
   },
   {
    "numero_registrazione": "017549",
@@ -2627,6 +2867,10 @@
    "nome_prodotto": "BOLTEX C"
   },
   {
+   "numero_registrazione": "017650",
+   "nome_prodotto": "IRONMAX PRO"
+  },
+  {
    "numero_registrazione": "017656",
    "nome_prodotto": "BIOVIS"
   },
@@ -2653,6 +2897,10 @@
   {
    "numero_registrazione": "017682",
    "nome_prodotto": "CASINO ROYALE"
+  },
+  {
+   "numero_registrazione": "017683",
+   "nome_prodotto": "MALLEN"
   },
   {
    "numero_registrazione": "017687",
@@ -2725,6 +2973,10 @@
   {
    "numero_registrazione": "017767",
    "nome_prodotto": "CORPRIMA"
+  },
+  {
+   "numero_registrazione": "017769",
+   "nome_prodotto": "VULPIN"
   },
   {
    "numero_registrazione": "017785",
@@ -2879,6 +3131,14 @@
    "nome_prodotto": "SOIL GUARD 0.5 GR"
   },
   {
+   "numero_registrazione": "017966",
+   "nome_prodotto": "NUTIVAX"
+  },
+  {
+   "numero_registrazione": "017979",
+   "nome_prodotto": "VELIFER"
+  },
+  {
    "numero_registrazione": "017985",
    "nome_prodotto": "KARATETRAP B"
   },
@@ -3011,6 +3271,10 @@
    "nome_prodotto": "ERADICOAT® MAX"
   },
   {
+   "numero_registrazione": "018155",
+   "nome_prodotto": "REVYSTAR"
+  },
+  {
    "numero_registrazione": "018158",
    "nome_prodotto": "PAPYRUS GOLD"
   },
@@ -3067,12 +3331,20 @@
    "nome_prodotto": "DEED"
   },
   {
+   "numero_registrazione": "018300",
+   "nome_prodotto": "CORE"
+  },
+  {
    "numero_registrazione": "018338",
    "nome_prodotto": "DITOFLO 700 WG"
   },
   {
    "numero_registrazione": "018339",
    "nome_prodotto": "KELSOS"
+  },
+  {
+   "numero_registrazione": "018347",
+   "nome_prodotto": "MONOBAC"
   },
   {
    "numero_registrazione": "018359",
@@ -3115,6 +3387,10 @@
    "nome_prodotto": "BioMagnet™ RUBY"
   },
   {
+   "numero_registrazione": "018432",
+   "nome_prodotto": "LS PYRACLOSTROBIN 250"
+  },
+  {
    "numero_registrazione": "018438",
    "nome_prodotto": "KUPRIK WG"
   },
@@ -3125,6 +3401,10 @@
   {
    "numero_registrazione": "018445",
    "nome_prodotto": "PANTERA TOP"
+  },
+  {
+   "numero_registrazione": "018449",
+   "nome_prodotto": "DIXY"
   },
   {
    "numero_registrazione": "018451",
@@ -3143,8 +3423,24 @@
    "nome_prodotto": "BOSKET"
   },
   {
+   "numero_registrazione": "018477",
+   "nome_prodotto": "PROBLAD"
+  },
+  {
    "numero_registrazione": "018484",
    "nome_prodotto": "CAYUNIS"
+  },
+  {
+   "numero_registrazione": "018496",
+   "nome_prodotto": "NOFLY™ OD"
+  },
+  {
+   "numero_registrazione": "018518",
+   "nome_prodotto": "CHARCO"
+  },
+  {
+   "numero_registrazione": "018520",
+   "nome_prodotto": "SHUNTA"
   },
   {
    "numero_registrazione": "018521",
@@ -3157,6 +3453,10 @@
   {
    "numero_registrazione": "018530",
    "nome_prodotto": "WEEDMASTER® PRO 540"
+  },
+  {
+   "numero_registrazione": "018538",
+   "nome_prodotto": "ACME"
   },
   {
    "numero_registrazione": "018552",
@@ -3189,6 +3489,14 @@
   {
    "numero_registrazione": "018599",
    "nome_prodotto": "IBISCO® VIT"
+  },
+  {
+   "numero_registrazione": "018609",
+   "nome_prodotto": "MATSUDA WG PLUS"
+  },
+  {
+   "numero_registrazione": "018616",
+   "nome_prodotto": "BAKULA"
   },
   {
    "numero_registrazione": "018626",
@@ -3243,6 +3551,10 @@
    "nome_prodotto": "MICRONOL NP"
   },
   {
+   "numero_registrazione": "018771",
+   "nome_prodotto": "RINGO MASSÓ"
+  },
+  {
    "numero_registrazione": "018773",
    "nome_prodotto": "WANAX 800 SC"
   },
@@ -3255,6 +3567,10 @@
    "nome_prodotto": "SIDERAL® ULTRA SC"
   },
   {
+   "numero_registrazione": "018805",
+   "nome_prodotto": "PENCO PLUS"
+  },
+  {
    "numero_registrazione": "018817",
    "nome_prodotto": "PESONIA"
   },
@@ -3265,6 +3581,14 @@
   {
    "numero_registrazione": "018837",
    "nome_prodotto": "CONSERVE® GRAIN"
+  },
+  {
+   "numero_registrazione": "018838",
+   "nome_prodotto": "EPRID"
+  },
+  {
+   "numero_registrazione": "018864",
+   "nome_prodotto": "NAIROBI 500 SC"
   },
   {
    "numero_registrazione": "018866",

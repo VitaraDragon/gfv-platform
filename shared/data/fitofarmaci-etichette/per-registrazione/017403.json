@@ -1,0 +1,258 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017403",
+ "nome_prodotto": "BLOSSOM PROTECT™ New",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017403-00001",
+   "coltura": "Melo, pero, melo cotogno, nespolo, nespolo del Giappone, nashi e melo selvatico",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo",
+    "nashi",
+    "melo selvatico"
+   ],
+   "gruppo": null,
+   "avversita": "Colpo di fuoco batterico (Erwinia amylovora)",
+   "epoca": "in via preventiva durante le fioriture",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.75 kg/ha per metro di parete fogliare",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": "per metro di parete fogliare"
+    },
+    {
+     "pagina": 1,
+     "citazione": "non superando la dose massima di 2.25 kg/ha",
+     "min": 2.25,
+     "max": 2.25,
+     "unita": "kg/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Tempo di carenza: non necessario",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "massimo 5 trattamenti all' anno",
+     "numero": 5,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo minimo tra i trattamenti: 1 giorno",
+     "min": 1,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017403-00002",
+   "coltura": "Melo, pero, melo cotogno, nespolo, nespolo del Giappone, nashi e melo selvatico",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo",
+    "nashi",
+    "melo selvatico"
+   ],
+   "gruppo": null,
+   "avversita": "Malattie da conservazione",
+   "epoca": "in via preventiva tra lo stadio BBCH 81 e 89",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.5 kg/ha per metro di parete fogliare",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": "per metro di parete fogliare"
+    },
+    {
+     "pagina": 2,
+     "citazione": "non superando la dose massima di 1.5 kg/ha",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Tempo di carenza: non necessario",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "massimo 4 applicazioni all' anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017403-00003",
+   "coltura": "Kiwi",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Cancro batterico (Pseudomonas syringae pv. actinidiae, PSA)",
+   "epoca": "da ripresa vegetativa fino alla fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.75 kg/ha per metro di parete fogliare",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": "per metro di parete fogliare"
+    },
+    {
+     "pagina": 2,
+     "citazione": "non superando la dose massima di 2.25 kg/ha",
+     "min": 2.25,
+     "max": 2.25,
+     "unita": "kg/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Tempo di carenza: non necessario",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "massimo 6 trattamenti all’anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di minimo 1 giorno",
+     "min": 1,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017403-00004",
+   "coltura": "Noce e nocciolo",
+   "colture": [
+    "noce",
+    "nocciolo"
+   ],
+   "gruppo": null,
+   "avversita": "Maculatura batterica (Xanthomonas arboricola)",
+   "epoca": "da ripresa vegetativa fino all’inizio dello sviluppo dei frutti (30% della dimensione finale)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.75 kg/ha per metro di parete fogliare",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": "per metro di parete fogliare"
+    },
+    {
+     "pagina": 2,
+     "citazione": "non superando la dose massima di 3.375 kg/ha",
+     "min": 3.375,
+     "max": 3.375,
+     "unita": "kg/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Tempo di carenza: non necessario",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "massimo 6 trattamenti all’anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di minimo 1 giorno",
+     "min": 1,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SAN AGROW HOLDING GMBH",
+ "data_etichetta": "11/05/2026",
+ "data_estrazione": "2027-01-02",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17403",
+ "etichetta_id": "46102",
+ "data_download": "2026-12-25"
+}
