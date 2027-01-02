@@ -9,7 +9,7 @@ import { bindReportPeriodo } from '../../report/js/report-periodo-binder.js';
 import { periodoBounds } from '../../report/js/report-periodo.js';
 import { caricaPacchettoPerRighe, htmlCellaAvvisi, legamiScheda, PAROLA_DA_COMPILARE } from '../../../shared/js/registro-trattamenti-conformita.js';
 import { dosePerEttaroConUnita, numeroItaliano, quantitaConUnita } from '../../../shared/js/registro-trattamenti.js';
-import { hasModuleAccessFromTenant } from '../../../core/utils/module-access-resolver.js';
+import { hasModuleAccessFromTenant, resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
 import {
   campiFase3TrattamentiVisibili,
   esitoHubTrattamenti,
@@ -58,6 +58,43 @@ let tutteLeRighe = [];
 let binder = null;
 let moduloExport = null;
 let vistaSoloConcimazioni = false;
+let moduliHubCorrenti = null;
+
+const MODULO_PER_FONTE = {
+  vigneto: 'vigneto',
+  frutteto: 'frutteto',
+  seminativo: 'seminativo',
+  orticole: 'orticole',
+  lavoro: 'manodopera'
+};
+
+const NOME_FONTE = {
+  vigneto: 'Vigneto',
+  frutteto: 'Frutteto',
+  seminativo: 'Seminativo',
+  orticole: 'Orticole',
+  lavoro: 'Manodopera'
+};
+
+function moduliPerLink(moduliAttivi) {
+  if (Array.isArray(moduliAttivi)) return moduliAttivi;
+  if (Array.isArray(moduliHubCorrenti)) return moduliHubCorrenti;
+  return null;
+}
+
+function moduloFonteSpento(riga, moduliAttivi) {
+  const moduli = moduliPerLink(moduliAttivi);
+  if (!moduli || !riga) return false;
+  const modulo = MODULO_PER_FONTE[riga.fonte];
+  if (!modulo) return false;
+  return !moduli.some((m) => String(m || '').toLowerCase() === modulo);
+}
+
+function messaggioModuloFonteSpento(riga) {
+  const nome = NOME_FONTE[riga && riga.fonte] || 'modulo';
+  const cosa = riga && riga.fonte === 'lavoro' ? 'lavoro' : 'trattamento';
+  return 'Questo ' + cosa + ' è stato registrato in ' + nome + ', che non è attivo. Puoi consultarlo qui; per modificarlo riattiva ' + nome + ' da Abbonamento.';
+}
 
 /**
  * In modalità solo concimazioni restano solo quelle righe, anche se il menu Tipo è aggirato.
@@ -253,8 +290,9 @@ function hrefModificaColtura(riga) {
   return pagina.href + '?' + params.toString();
 }
 
-export function hrefCompilaRiga(riga) {
+export function hrefCompilaRiga(riga, moduliAttivi) {
   if (!riga) return '';
+  if (moduloFonteSpento(riga, moduliAttivi)) return '';
   if (riga.fonte === 'attivita' && riga.attivitaId) {
     return '../../../core/attivita-standalone.html?modificaAttivita=' + encodeURIComponent(riga.attivitaId);
   }
@@ -265,8 +303,11 @@ export function hrefCompilaRiga(riga) {
   return hrefModificaColtura(riga);
 }
 
-export function htmlAzioneCompila(riga) {
-  const href = hrefCompilaRiga(riga);
+export function htmlAzioneCompila(riga, moduliAttivi) {
+  if (moduloFonteSpento(riga, moduliAttivi)) {
+    return '<p class="registro-modulo-spento">' + esc(messaggioModuloFonteSpento(riga)) + '</p>';
+  }
+  const href = hrefCompilaRiga(riga, moduliAttivi);
   if (!href) return '';
   const testo = riga.haRecord ? 'Modifica' : 'Compila';
   return '<a class="btn btn-secondary" href="' + esc(href) + '">' + testo + '</a>';
@@ -615,6 +656,7 @@ export async function avviaHubTrattamenti() {
       return;
     }
     const tenant = await getCurrentTenant().catch(() => null);
+    moduliHubCorrenti = resolveEffectiveModules(tenant);
     let tenantId = '';
     try {
       tenantId = getCurrentTenantId() || '';

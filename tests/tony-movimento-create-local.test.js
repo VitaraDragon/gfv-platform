@@ -165,6 +165,8 @@ describe('tryInterceptMovimentoCreateBeforeCf', () => {
     const res = tryInterceptMovimentoCreateBeforeCf('registra uscita roundup 5 litri', {
       appendMessage: () => {},
       getUrlForTarget: () => '/modules/magazzino/views/movimenti-standalone.html',
+      tonyAvanzato: true,
+      moduliAttivi: ['tony', 'magazzino'],
       clearEarlyTyping: () => {},
     });
     expect(res.handled).toBe(true);
@@ -269,6 +271,8 @@ describe('carburante carico e pieno', () => {
     const res = tryInterceptMovimentoCreateBeforeCf('è arrivato il gasolio, 800 litri', {
       appendMessage: () => {},
       getUrlForTarget: () => '/modules/magazzino/views/movimenti-standalone.html',
+      tonyAvanzato: true,
+      moduliAttivi: ['tony', 'magazzino'],
       clearEarlyTyping: () => {},
     });
     expect(res.navigating).toBe(true);

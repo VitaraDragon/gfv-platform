@@ -10,6 +10,7 @@ import { initTonyVoice } from './voice.js';
 import { TONY_PAGE_MAP, TONY_LABEL_MAP, resolveTarget, getUrlForTarget, isTonyMainDashboardPath, isTonyMainDashboardNavRequest, isTonyMeteoModulePath, cleanTextFromJsonResidue, normalizeTonyTextWhitespace, applyItalianVoiceQuestionPunctuation, normalizeItalianSttTranscript, collapseDuplicateVoiceTranscript, scoreItalianSttLexicon, extractTonyResponseFromString, normalizeTonyCommand, resolveTonyUserVisibleText, dropStaleJobCarryover, matchSegnaOraTimeRangeFromBlob, matchSegnaOraSingleTimeFromBlob, matchSegnaOraExplicitEndTimeFromBlob, matchSegnaOraBareHourFromBlob, matchSegnaOraTimeRangeFromUserTexts, collectSegnaOraAlleTimesFromUserTexts, matchSegnaOraIncompleteDallePausaFromBlob, normalizeSegnaOraSttBlob, isSegnaOraUntrustedPartialStart, repairSegnaOraVoiceTranscript, isTonySegnaOreIntent, TONY_MANODOPERA_SEGNA_ORE_MANAGER_TEXT, rewriteDiarioNavSpeechForGestioneLavori, alignApriPaginaSpeechToTarget } from './engine.js';
 import { resolveLavoroFattoNav, mapDiarioFieldsToLavoro, alignLavoroFattoSpeech } from './tony-lavoro-fatto-nav.js';
 import { hasActiveModule, getModuliAttiviFromTonyContext, isApriPaginaTargetAllowed, isApriPaginaTargetRoleAllowed, getTonyUtenteRuoliForGate, tonyNotifyModuleInactive, tonyNotifyHubTrattamentiRoleBlocked } from '../../config/tony-module-gate.js';
+import { decidiNavigazioneTonyLocale, moduliAttiviPerTonyLocale, tonyPersistiTurnoLocale } from '../tony-nav-moduli.js';
 import { getTonyGuidaOnboardingFromWindow, tonyGuidaOnboardingWelcomeMessage } from '../../config/tony-guida-onboarding.js';
 import { decidiSalutoLanding, costruisciMessaggioSaluto, leggiStatoPercorsoLocale, salvaStatoPercorsoLocale, messaggioRiprendi, haPinSede, attendiPinSedeAutoPin, costruisciMessaggioPinTardivo } from './tony-landing-saluto.js';
 import {
@@ -7808,6 +7809,7 @@ if (typeof window !== 'undefined') {
                 }
             } catch (e) { console.warn('[Tony] saveTonyState:', e); }
         }
+        try { window.__tonySaveTonyState = saveTonyState; } catch (eSaveHook) { /* ignore */ }
 
         function restoreTonyState() {
             try {
@@ -8964,6 +8966,9 @@ if (typeof window !== 'undefined') {
                     appendMessage: appendMessage,
                     processTonyCommand: processTonyCommand,
                     getUrlForTarget: getUrlForTarget,
+                    tonyAvanzato: isTonyAdvancedActive,
+                    moduliAttivi: moduliAttiviPerTonyLocale(),
+                    saveState: saveTonyState,
                     clearEarlyTyping: function () {
                         cancelTonyEarlyTyping();
                     },
@@ -8977,6 +8982,9 @@ if (typeof window !== 'undefined') {
                     appendMessage: appendMessage,
                     processTonyCommand: processTonyCommand,
                     getUrlForTarget: getUrlForTarget,
+                    tonyAvanzato: isTonyAdvancedActive,
+                    moduliAttivi: moduliAttiviPerTonyLocale(),
+                    saveState: saveTonyState,
                     clearEarlyTyping: function () {
                         cancelTonyEarlyTyping();
                     },
@@ -8999,6 +9007,22 @@ if (typeof window !== 'undefined') {
             }
             if (!opts.proactive && !opts._skipLavoroLocalCreation && window.TonyFormInjector &&
                 tonyIsLocalLavoroCreationIntent(text) && !window.__tonyLavoroCreationFlow) {
+                var navLavoroLocale = decidiNavigazioneTonyLocale({
+                    tonyAvanzato: isTonyAdvancedActive,
+                    moduliAttivi: moduliAttiviPerTonyLocale(),
+                    target: 'gestione lavori',
+                    messaggioUtente: text
+                });
+                if (!navLavoroLocale.naviga) {
+                    cancelTonyEarlyTyping();
+                    try { removeTyping(); } catch (eLavGate) { /* ignore */ }
+                    appendMessage(navLavoroLocale.testo, 'tony');
+                    try { tonyPushLocalChatTurn(text, navLavoroLocale.testo); } catch (eLavHist) { /* ignore */ }
+                    try { if (typeof saveTonyState === 'function') saveTonyState(); } catch (eLavSave) { /* ignore */ }
+                    tonyE2eFinishLocalInterceptTurn();
+                    if (opts.fromVoice) isWaitingForTonyResponse = false;
+                    return;
+                }
                 if (!tonyOnGestioneLavoriPage()) {
                     window.__tonyLavoroCreationFlow = true;
                     tonyDebugLog('[Tony] Creazione lavoro cross-page: flusso locale (no CF).');
@@ -9017,6 +9041,8 @@ if (typeof window !== 'undefined') {
                     } catch (eCrossLav) {}
                     var urlCrossLav = getUrlForTarget('gestione lavori') || getUrlForTarget('lavori');
                     appendMessage('Ti porto a gestione lavori.', 'tony');
+                    try { tonyPushLocalChatTurn(text, 'Ti porto a gestione lavori.'); } catch (eLavNavHist) { /* ignore */ }
+                    try { if (typeof saveTonyState === 'function') saveTonyState(); } catch (eLavNavSave) { /* ignore */ }
                     if (urlCrossLav) {
                         window.location.href = urlCrossLav + (urlCrossLav.indexOf('?') >= 0 ? '&' : '?') + 'tnyNotify=lavori';
                     }

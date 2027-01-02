@@ -573,14 +573,25 @@ function prodottiEAcquaDaMiscela(entity, superficie) {
   };
 }
 
+function nomePersonaRegistro(persona) {
+  if (!persona) return '';
+  const nome = `${persona.nome || ''} ${persona.cognome || ''}`.trim();
+  return nome || testo(persona.displayName) || testo(persona.email);
+}
+
 function rigaSenzaRecord(fonte, entity, ctx) {
   const mezzi = campiMezzi(testo(entity.macchinaId), testo(entity.attrezzoId), ctx.macchineById);
   const terrenoId = testo(entity.terrenoId);
   const terreno = terrenoId ? ctx.terreniById.get(terrenoId) : null;
   const primoOperaioLista = Array.isArray(entity.operaiIds) ? entity.operaiIds.find(Boolean) : '';
-  const personaId = testo(
-    entity.operaioId || entity.operatoreMacchinaId || entity.caposquadraId || entity.userId || primoOperaioLista
-  );
+  const personaId = fonte === 'attivita'
+    ? testo(
+      entity.operatoreId || entity.operaioId || entity.operatoreMacchinaId || entity.caposquadraId
+      || entity.userId || entity.creatoDa || primoOperaioLista
+    )
+    : testo(
+      entity.operaioId || entity.operatoreMacchinaId || entity.caposquadraId || entity.userId || primoOperaioLista
+    );
   const persona = personaId ? ctx.personeById.get(personaId) : null;
   const data = dataIsoRegistro(entity.dataInizio || entity.data);
   const operativi = campiOperativi(null, entity);
@@ -615,7 +626,9 @@ function rigaSenzaRecord(fonte, entity, ctx) {
     terrenoId,
     terrenoNome: nomeTerreno(terrenoId, ctx.terreniById, entity.terrenoNome),
     data,
-    operatore: testo(entity.operatore) || testo(persona && (persona.nome || persona.displayName)),
+    operatore: testo(entity.operatore)
+      || (fonte === 'attivita' ? nomePersonaRegistro(persona) : '')
+      || testo(persona && (persona.nome || persona.displayName)),
     macchinaId: mezzi.macchinaId,
     macchinaNome: mezzi.macchinaNome,
     attrezzoId: mezzi.attrezzoId,
@@ -635,9 +648,9 @@ function rigaSenzaRecord(fonte, entity, ctx) {
     colturaScheda,
     specieUsata: testo(entity.specieUsata) || colturaScheda,
     ...operativi,
-    fase3: campiFase3(null, {
+    fase3: campiFase3(fonte === 'attivita' ? { oraTrattamento: testo(entity.orarioInizio) } : null, {
       dataControlloFunzionale: mezzi.dataControlloFunzionale,
-      numeroPatentino: personaId ? testo(ctx.patentini[personaId]) : ''
+      numeroPatentino: personaId ? testo(ctx.patentini[personaId] || ctx.patentini[String(personaId)]) : ''
     })
   }, ctx.legami);
 }

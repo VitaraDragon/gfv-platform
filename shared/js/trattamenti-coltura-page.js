@@ -2104,6 +2104,9 @@ async function init() {
             showAlert('Nessun tenant selezionato.', 'error');
             return;
         }
+        const tenantGate = await getCurrentTenant().catch(() => null);
+        const { richiediModulo } = await import(resolvePath('../../../core/js/module-page-guard.js'));
+        if (cfg.modulo && !richiediModulo(tenantGate, cfg.modulo)) return;
         hasManodoperaModule = await leggiManodoperaAttiva({
             hasModuleAccess,
             getCurrentTenant,

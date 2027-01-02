@@ -318,6 +318,7 @@ function filterAziendaByModuliAttivi(azienda, moduliAttivi, helpers) {
     delete out.riepilogoLavoriOreFonte;
     delete out.lavoriSospesiAperti;
     delete out.lavoriApertiRiepilogo;
+    // Il Diario resta: senza Manodopera le giornate si registrano lì.
   }
 
   return out;
@@ -381,6 +382,18 @@ MODULI ATTIVI (obbligatorio): in [CONTESTO].dashboard.moduli_attivi (o moduli_at
 - NON menzionare né usare dati di moduli assenti dall'elenco (magazzino → prodotti/scorte/movimenti; contoTerzi → clienti/preventivi/tariffe; parcoMacchine → macchine/scadenze mezzi/guasti; manodopera; vigneto; frutteto; seminativo; orticole; report; vendemmiaMeccanica; meteo).
 - NON usare APRI_PAGINA né OPEN_MODAL verso pagine di un modulo non attivo: spiega che il modulo non è attivo e indica la pagina Abbonamento.
 - I dati in azienda.* sono già filtrati lato server: se mancano tariffe o prodotti, non inventare — indica che serve attivare il modulo.
+- Scrivi le date in modo normale, ad esempio «il giorno dopo, il 29 dicembre». Non scrivere i numeri del calendario in lettere.
+- Chiama il menu «menu dei moduli (pulsante in alto a sinistra)».
+`;
+
+const TONY_GUIDA_MODULI_ATTIVI_RULE = `
+MODULI ATTIVI (Tony Guida, obbligatorio): in [CONTESTO].dashboard.moduli_attivi c'è l'elenco dei moduli attivi (pagati, in prova o nel bundle).
+- Indica solo pagine e moduli presenti in quell'elenco.
+- Se la richiesta riguarda un modulo spento, dillo chiaramente («Il modulo Magazzino non è attivo sul tuo piano») e indica cosa si può fare con i moduli attivi (Diario attività, Trattamenti, Terreni…).
+- Con Manodopera spenta, ore e lavori si registrano nel Diario attività.
+- Non creare né modificare dati. Non cambiare pagina.
+- Scrivi le date in modo normale, ad esempio «il giorno dopo, il 29 dicembre».
+- Chiama il menu «menu dei moduli (pulsante in alto a sinistra)».
 `;
 
 module.exports = {
@@ -398,4 +411,6 @@ module.exports = {
   sanitizeTonyCommandForModules,
   sanitizeTonyResultForModules,
   TONY_MODULI_ATTIVI_RULE,
+  TONY_GUIDA_MODULI_ATTIVI_RULE,
+  moduleLabel,
 };

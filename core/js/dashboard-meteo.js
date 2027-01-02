@@ -18,6 +18,9 @@ import {
   renderMinutelyPrecipStrip,
 } from './meteo-ui-helpers.js';
 import { dashboardPerfAsync } from './dashboard-perf.js';
+import { deveMostrareRiquadroMeteoHome } from './dashboard-meteo-riquadro.js';
+
+export { deveMostrareRiquadroMeteoHome };
 
 const OW_ICON_BASE = 'https://openweathermap.org/img/wn/';
 const METEO_MODULE_HREF = '../modules/meteo/views/meteo-dashboard-standalone.html';
@@ -239,6 +242,10 @@ export async function initDashboardMeteo(options = {}) {
   const planId = options.planId || window.__gfvSubscriptionPlanId || 'base';
   const tenantId = options.tenantId || null;
   const hasMeteoModule = !!options.hasMeteoModule;
+  if (!deveMostrareRiquadroMeteoHome({ planId, hasMeteoModule })) {
+    if (row) row.hidden = true;
+    return;
+  }
   const hasManodopera = !!options.hasManodopera;
   const dependencies = options.dependencies || null;
   const countsSnapshot = options.countsSnapshot || getDashboardCountsSnapshot();

@@ -108,7 +108,9 @@ const {
   sanitizeTonyResultForModules,
   hasActiveModule,
   TONY_MODULI_ATTIVI_RULE,
+  TONY_GUIDA_MODULI_ATTIVI_RULE,
 } = require("./tony-module-gate");
+const { tryTonyModuliSpentiReply } = require("./tony-moduli-spenti");
 const {
   fetchManodoperaGiornoContext,
   isManodoperaGiornoQuestion,
@@ -730,6 +732,15 @@ async function buildContextAziendaTier(tenantId, tierMax) {
         }
       }
     }
+    assembled.attivitaDiario = (attivitaRighe || []).map((a) => ({
+      id: a.id || null,
+      data: a.data || "",
+      tipoLavoro: a.tipoLavoro || "",
+      terrenoNome: a.terrenoNome || "",
+      coltura: a.coltura || "",
+      orarioInizio: a.orarioInizio || "",
+      oreNette: a.oreNette != null ? a.oreNette : null,
+    }));
     try {
       const fontiTrattamenti = await fetchFontiTrattamentiTony(db, tenantId);
       let movimentiPadri = [];
@@ -1374,6 +1385,11 @@ Regole operative:
 
 DOMANDE METEO (Tony Guida — senza Tony Avanzato):
 - Se l'utente chiede meteo, previsioni, pioggia, vento, temperatura, trattamenti in base al tempo: NON inventare dati numerici. Indica il riquadro Meteo in dashboard (sede aziendale) e che per domande meteo in chat serve Tony Avanzato in Abbonamento.
+- Una richiesta di registrare, segnare o fare un trattamento, una concimazione o un lavoro NON è una domanda sul meteo, anche se contiene oggi, domani o un giorno della settimana.
+
+TONO DATE E MENU:
+- Scrivi le date in modo normale, ad esempio «il giorno dopo, il 29 dicembre».
+- Chiama il menu «menu dei moduli (pulsante in alto a sinistra)».
 
 **[CONTESTO_AZIENDALE]**
 {CONTESTO_PLACEHOLDER}
@@ -3056,6 +3072,22 @@ async function handleTonyAskRequest(request, streamOpts) {
       ctxFinal.attivita.colture_con_filari = ["Vite", "Frutteto", "Olivo"];
     }
 
+    if (!tonyFieldProfile) {
+      const moduliSpentiQuick = tryTonyModuliSpentiReply({
+        message,
+        moduliAttivi: moduliAttiviEarly,
+        isTonyAdvanced: isTonyAdvancedEarly,
+        ctx: ctxFinal,
+      });
+      if (moduliSpentiQuick) {
+        tonyPerf.quickReplyHit = moduliSpentiQuick.id;
+        return finishTonyAskEarly(tonyPerf, message, {
+          text: moduliSpentiQuick.text,
+          command: null,
+        });
+      }
+    }
+
     // Navigazione deterministica profilo campo (es. «portami alle comunicazioni») — evita Gemini → segna ore.
     if (tonyFieldProfile) {
       const fieldNavQuick = tryTonyFieldNavQuickReply({
@@ -3252,6 +3284,9 @@ async function handleTonyAskRequest(request, streamOpts) {
     }
     if (tonyGuidaOnboardingActive && !tonyFieldProfile) {
       extraBlocks += buildTonyGuidaOnboardingPromptNote(tenantSubscription.tonyGuidaOnboarding);
+    }
+    if (!isTonyAdvanced && !tonyFieldProfile) {
+      extraBlocks += TONY_GUIDA_MODULI_ATTIVI_RULE;
     }
     if (isTonyAdvanced && !tonyFieldProfile) {
       extraBlocks += TONY_MODULI_ATTIVI_RULE;

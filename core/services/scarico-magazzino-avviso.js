@@ -11,7 +11,8 @@ export const MOTIVI_SENZA_AVVISO = new Set([
   'lavoro-mancante',
   'non-trattamento',
   'niente-superficie-eseguita',
-  'nessun-prodotto-previsto'
+  'nessun-prodotto-previsto',
+  'modulo-magazzino-spento'
 ]);
 
 /**

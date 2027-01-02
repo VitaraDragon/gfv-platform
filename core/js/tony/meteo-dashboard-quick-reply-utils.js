@@ -27,6 +27,9 @@ export function isDashboardMeteoQuestion(text) {
   if (!m) return false;
   // «portami al meteo» è navigazione, non una domanda sulle previsioni.
   if (isTonyMeteoModuleNavRequest(text)) return false;
+  if (/\b(registrami|registra|registrare|segnami|segna|segno)\b/.test(m) && /\b(trattament|concimaz|lavoro|attivita)\w*/.test(m)) {
+    return false;
+  }
   if (isDashboardPeopleOrWorkQuestion(m)) return false;
   if (/\b(meteo|tempo|pioggia|piove|piovera|prevision|vento|temperatur|umidit|nuvol|sole|cielo)\b/.test(m)) {
     return true;

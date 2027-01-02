@@ -258,6 +258,30 @@ function isTonyOperationalCreationIntent(message) {
   if (/\b(dobbiamo|devo|devi|voglio|vogliamo)\s+(trinciare|erpicare|potare|arare|fresare|seminare)\b/.test(msg)) {
     return true;
   }
+  if (isTonyRegistrazioneCampoIntent(message)) return true;
+  return false;
+}
+
+/**
+ * Registrare, segnare o fare un trattamento/concimazione/lavoro: non è una domanda sul tempo.
+ */
+function isTonyRegistrazioneCampoIntent(message) {
+  if (!message || typeof message !== "string") return false;
+  const msg = normalizeItTony(message);
+  if (!msg) return false;
+  if (/\b(posso|conviene|riesco|che tempo|meteo|pioggia|previsioni?)\b/.test(msg)) return false;
+  if (
+    /\b(registrami|registra|registrare|segnami|segna|segno|annota|inserisci|inserire)\b/.test(msg) &&
+    /\b(trattament|concimaz|lavoro|attivita)\w*/.test(msg)
+  ) {
+    return true;
+  }
+  if (
+    /\b(fammi|fai)\b/.test(msg) &&
+    /\b(un\s+)?(trattament|concimaz)\w*/.test(msg)
+  ) {
+    return true;
+  }
   return false;
 }
 
@@ -723,6 +747,7 @@ module.exports = {
   normalizeItTony,
   shouldSkipQuickReply,
   isTonyOperationalCreationIntent,
+  isTonyRegistrazioneCampoIntent,
   isTonySegnaOreIntent,
   isTonyPreventivoFormFieldCorrection,
 };

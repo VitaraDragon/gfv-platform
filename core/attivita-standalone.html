@@ -977,6 +977,16 @@
                         </div>
                     </div>
 
+                    <div class="form-group" id="attivita-operatore-group" style="display: none;">
+                        <label for="attivita-operatore">Operatore</label>
+                        <select id="attivita-operatore">
+                            <option value="">-- Scegli chi ha fatto il lavoro --</option>
+                        </select>
+                        <small style="color: #666; font-size: 12px; display: block; margin-top: 5px;">
+                            Chi ha fatto il trattamento o la concimazione. Di solito sei tu; puoi scegliere il titolare o un’altra persona dell’azienda.
+                        </small>
+                    </div>
+
                     <div class="form-row">
                         <div class="form-group">
                             <label for="attivita-orario-inizio">Orario Inizio *</label>
@@ -1658,6 +1668,7 @@
                         hasParcoMacchineModule = availableModules.includes('parcoMacchine');
                         hasMagazzinoModule = availableModules.includes('magazzino');
                         hasManodoperaModule = availableModules.includes('manodopera');
+                        try { window.currentUserData = currentUserData; } catch (eUserWin) { /* ignore */ }
                         hasContoTerziModule = availableModules.includes('contoTerzi');
                         const addBtn = document.getElementById('btn-aggiungi-attivita');
                         const solaLettura = document.getElementById('diario-sola-lettura');
